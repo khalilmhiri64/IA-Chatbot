@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAG Chatbot</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h1>📄 RAG Chat</h1>
+        <p class="subtitle">Upload files, then chat</p>
+      </div>
+
+      <div class="upload-zone" id="uploadZone">
+        <input type="file" id="fileInput" multiple accept=".pdf,.docx,.txt,.md,.csv" hidden />
+        <div class="upload-placeholder" id="uploadPlaceholder">
+          <span class="upload-icon">⬆️</span>
+          <span>Drop files here<br/>or <strong>click to browse</strong></span>
+          <span class="upload-hint">PDF · DOCX · TXT · MD · CSV</span>
+        </div>
+        <div id="uploadProgress" class="upload-progress hidden">Uploading…</div>
+      </div>
+
+      <ul class="doc-list" id="docList"></ul>
+
+      <div class="sidebar-footer">
+        <button class="btn-clear" id="clearBtn">🗑 Clear all</button>
+      </div>
+    </aside>
+
+    <!-- CHAT -->
+    <main class="chat-area">
+      <div class="messages" id="messages">
+        <div class="welcome">
+          <h2>Hello! 👋</h2>
+          <p>Upload one or more documents on the left, then ask me anything about them.</p>
+        </div>
+      </div>
+
+      <form class="input-bar" id="chatForm">
+        <textarea
+          id="userInput"
+          placeholder="Ask a question about your documents…"
+          rows="1"
+          autocomplete="off"
+        ></textarea>
+        <button type="submit" id="sendBtn">Send</button>
+      </form>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
